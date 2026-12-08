@@ -18,13 +18,11 @@ DB_NAME = "giveaway.db"
 BOT_API = f"https://api.telegram.org/bot{BOT_TOKEN}/"
 
 app = Flask(__name__)
-# Хранилище состояний для создателей розыгрышей (user_id -> шаг)
 creator_states = {}
 
 # =============== БАЗА ДАННЫХ ===============
 def init_db():
     with sqlite3.connect(DB_NAME) as db:
-        # Таблица участников
         db.execute("""
             CREATE TABLE IF NOT EXISTS participants (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -36,7 +34,6 @@ def init_db():
                 UNIQUE(giveaway_id, user_id)
             )
         """)
-        # Таблица розыгрышей (добавили creator_id)
         db.execute("""
             CREATE TABLE IF NOT EXISTS giveaways (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -87,8 +84,6 @@ def join():
     if request.method == "OPTIONS": return "", 204
     body = request.get_json(silent=True) or {}
     
-    # Тут мы пропускаем проверку хэша для теста, чтобы работало без заворотов
-    # В идеале нужно проверять init_data, но для начала сойдет
     user_id = body.get("user_id")
     if not user_id:
         return jsonify({"status": "error", "message": "Нет ID"}), 401
@@ -136,6 +131,23 @@ def run_bot():
 
             for update in res["result"]:
                 offset = update["update_id"] + 1
+                
+                # --- ОБРАБОТКА НАЖАТИЙ НА КНОПКИ ---
+                if "callback_query" in update:
+                    cb = update["callback_query"]
+                    cb_id = cb["id"]
+                    chat_id = cb["message"]["chat"]["id"]
+                    user_id = cb["from"]["id"]
+                    data = cb["data"]
+
+                    if data == "create_gw":
+                        creator_states[chat_id] = {"step": "channels", "user_id": user_id}
+                        send_message(chat_id, "1️⃣ Напиши каналы для подписки через запятую (например: <code>@channel1, @channel2</code>)")
+                        # Обязательно отвечаем Telegram, что кнопка нажата (убираем часики)
+                        telegram("answerCallbackQuery", {"callback_query_id": cb_id})
+                    continue
+
+                # --- ОБРАБОТКА ТЕКСТА ---
                 message = update.get("message")
                 if not message: continue
 
@@ -143,7 +155,6 @@ def run_bot():
                 text = message.get("text", "").strip()
                 user_id = message["from"]["id"]
 
-                # --- СОЗДАНИЕ РОЗЫГРЫША (ЛЮБОЙ ПОЛЬЗОВАТЕЛЬ) ---
                 if chat_id in creator_states:
                     state = creator_states[chat_id]
                     
@@ -169,12 +180,11 @@ def run_bot():
                                 cur = db.execute("""
                                     INSERT INTO giveaways (creator_id, channels, winners_count, end_time) 
                                     VALUES (?, ?, ?, ?)
-                                """, (user_id, state["channels"], state["winners"], end_time))
+                                """, (state["user_id"], state["channels"], state["winners"], end_time))
                                 gw_id = cur.lastrowid
                             
                             del creator_states[chat_id]
                             
-                            # Формируем ссылку
                             link = f"{APP_URL}?id={gw_id}"
                             keyboard = {"inline_keyboard": [[{"text": "🎁 Открыть розыгрыш", "url": link}]]}
                             
@@ -205,7 +215,6 @@ def run_bot():
                                 continue
                                 
                             if gw[2] == 0:
-                                # Еще не завершен, выбираем сейчас
                                 users = db.execute("SELECT user_id, first_name, username FROM participants WHERE giveaway_id=?", (gw_id,)).fetchall()
                                 if not users:
                                     send_message(chat_id, "❌ В розыгрыше нет участников.")
@@ -221,7 +230,6 @@ def run_bot():
                                     win_text += f"👤 {name}{username} (ID: {w[0]})\n"
                                 
                                 send_message(chat_id, win_text)
-                                # Помечаем как завершенный
                                 db.execute("UPDATE giveaways SET is_finished=1 WHERE id=?", (gw_id,))
                                 db.commit()
                     except:
@@ -230,12 +238,6 @@ def run_bot():
         except Exception as e:
             print("BOT ERROR:", e)
             time.sleep(3)
-
-# =============== ОБРАБОТКА КНОПОК ===============
-# Эту часть я оставил отдельно, чтобы не усложнять
-def handle_callbacks():
-    # Обработка нажатий на кнопку "Создать розыгрыш" (пока просто заглушка)
-    pass
 
 # =============== ЗАПУСК ===============
 def run_server():
