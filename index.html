@@ -1,144 +1,804 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Randomize Bot App</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: linear-gradient(135deg, #a8e063, #56ab2f);
-            color: #333;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-            margin: 0;
-            overflow: hidden;
-        }
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            text-align: center;
-            width: 85%;
-            max-width: 340px;
-        }
-        .dice {
-            font-size: 80px;
-            margin-bottom: 20px;
-        }
-        .animate-dice {
-            animation: spin 0.6s ease-in-out infinite;
-        }
-        h2 {
-            font-size: 20px;
-            margin: 10px 0;
-            color: #2b7a1d;
-        }
-        p {
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 20px;
-        }
-        .btn-gift {
-            background: #9b51e0;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            font-size: 14px;
-            font-weight: bold;
-            border-radius: 12px;
-            cursor: pointer;
-            width: 100%;
-            box-shadow: 0 4px 10px rgba(155, 81, 224, 0.3);
-            display: none;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg) scale(1); }
-            50% { transform: rotate(180deg) scale(1.1); }
-            100% { transform: rotate(360deg) scale(1); }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>AZARYAN GIVEAWAY</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--bg:#11101b;
+--card:#1d1a2c;
+--card2:#29243c;
+--purple:#8655d9;
+--gold:#f2ca79;
+--text:#fff;
+--muted:#a9a2b9;
+--green:#43c98b;
+--red:#ff626e;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+min-height:100vh;
+padding:20px 16px 35px;
+}
+
+.container{max-width:500px;margin:auto}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:5px 0 30px;
+}
+
+.logo{
+font-size:18px;
+font-weight:900;
+letter-spacing:1px;
+}
+
+.logo span{color:var(--gold)}
+
+.online{
+font-size:11px;
+color:var(--green);
+background:#19382d;
+padding:7px 11px;
+border-radius:20px;
+}
+
+h1{font-size:25px;margin-bottom:8px}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.5}
+
+.hero{
+background:linear-gradient(135deg,#332451,#1d1930);
+border:1px solid #44345f;
+border-radius:22px;
+padding:23px;
+margin:22px 0;
+}
+
+.hero-icon{font-size:43px;margin-bottom:15px}
+.hero h2{font-size:21px;margin-bottom:8px}
+.hero p{font-size:13px;color:#c5bad9;line-height:1.5}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin:20px 0;
+}
+
+.stat{
+background:var(--card);
+border:1px solid #302b40;
+padding:17px;
+border-radius:17px;
+}
+
+.stat strong{font-size:25px;display:block;margin-bottom:5px}
+.stat small{color:var(--muted);font-size:12px}
+
+button{
+border:0;
+cursor:pointer;
+font-weight:750;
+font-size:14px;
+border-radius:13px;
+padding:15px;
+width:100%;
+color:white;
+background:var(--purple);
+}
+
+button:disabled{opacity:.5}
+
+.primary{
+background:linear-gradient(135deg,#9864ed,#7141c0);
+box-shadow:0 6px 18px #8655d933;
+}
+
+.secondary{
+background:var(--card2);
+border:1px solid #403852;
+}
+
+.danger{
+background:#51232d;
+color:#ff9ba2;
+}
+
+.gold{color:var(--gold)}
+
+.section-title{
+font-size:17px;
+font-weight:800;
+margin:27px 0 14px;
+}
+
+.giveaway{
+background:var(--card);
+border:1px solid #302b40;
+padding:17px;
+border-radius:17px;
+margin-bottom:12px;
+}
+
+.giveaway h3{font-size:16px;margin-bottom:9px}
+.meta{font-size:12px;color:var(--muted);line-height:1.8}
+
+.tag{
+display:inline-block;
+padding:6px 9px;
+border-radius:8px;
+font-size:10px;
+margin:8px 0;
+background:#17382c;
+color:#65e0a6;
+}
+
+.tag.finished{background:#382b48;color:#c7a5ff}
+
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+margin-top:13px;
+}
+
+.actions button{padding:12px;font-size:12px}
+
+.form-group{margin:16px 0}
+
+label{
+display:block;
+font-size:12px;
+color:var(--muted);
+margin-bottom:8px;
+}
+
+input,textarea{
+width:100%;
+padding:14px;
+border-radius:12px;
+border:1px solid #393348;
+background:#171522;
+color:white;
+font-size:14px;
+outline:none;
+font-family:inherit;
+}
+
+input:focus,textarea:focus{border-color:var(--purple)}
+textarea{resize:vertical;min-height:85px}
+
+.page{display:none}
+.page.active{display:block}
+
+.back{
+background:transparent;
+color:var(--muted);
+width:auto;
+padding:8px 0 20px;
+text-align:left;
+}
+
+.empty{
+background:var(--card);
+border-radius:17px;
+padding:30px 18px;
+text-align:center;
+color:var(--muted);
+font-size:13px;
+line-height:1.7;
+}
+
+.empty-icon{font-size:40px;margin-bottom:10px}
+
+.notice{
+padding:14px;
+border-radius:12px;
+background:#29243c;
+color:#d7c8ee;
+font-size:12px;
+line-height:1.6;
+margin:15px 0;
+}
+
+#message{
+display:none;
+padding:13px;
+border-radius:12px;
+margin:15px 0;
+font-size:13px;
+background:#29243c;
+line-height:1.5;
+}
+
+#message.show{display:block}
+
+.winner{
+background:#29243c;
+padding:13px;
+border-radius:12px;
+margin:8px 0;
+font-size:13px;
+}
+
+.footer{
+text-align:center;
+font-size:11px;
+color:#716a81;
+margin-top:35px;
+}
+
+.loading{text-align:center;padding:40px;color:var(--muted)}
+
+</style>
 </head>
+
 <body>
+<div class="container">
 
-    <div class="card">
-        <div id="dice" class="dice">🎲</div>
-        <h2 id="status-title">Проверка подписки...</h2>
-        <p id="status-desc">Сверяем данные каналов с сервером мессенджера</p>
-        <button id="gift-btn" class="btn-gift" onclick="claimGift()">Забрать подарок!</button>
-    </div>
+<header>
+<div class="logo">AZARYAN <span>GIVEAWAY</span></div>
+<div class="online">● ONLINE</div>
+</header>
 
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
+<div id="message"></div>
 
-        const diceEl = document.getElementById('dice');
-        const titleEl = document.getElementById('status-title');
-        const descEl = document.getElementById('status-desc');
-        const giftBtn = document.getElementById('gift-btn');
+<!-- DASHBOARD -->
 
-        // Получаем ID розыгрыша из ссылки (?id=1)
-        const urlParams = new URLSearchParams(window.location.search);
-        const giveawayId = urlParams.get('id') || '1';
+<section id="dashboard" class="page">
 
-        // Данные пользователя из Telegram
-        const initData = tg.initData;
-        const user = tg.initDataUnsafe?.user;
+<h1>Мой кабинет</h1>
+<p class="subtitle">Создавай собственные розыгрыши и управляй участниками.</p>
 
-        // ⚠️ ЗАМЕНИ ЭТУ ССЫЛКУ НА СВОЮ ПОСЛЕ ДЕПЛОЯ (Render/Koyeb)
-        const BACKEND_URL = "https://rozigrish-1.onrender.com";
+<div class="hero">
+<div class="hero-icon">🎁</div>
+<h2>Твои розыгрыши</h2>
+<p>Создавай розыгрыши бесплатно и делись ссылками с другими пользователями.</p>
+</div>
 
-        // Запуск анимации кубика
-        diceEl.classList.add('animate-dice');
+<div class="stats">
+<div class="stat">
+<strong id="total">0</strong>
+<small>Всего розыгрышей</small>
+</div>
+<div class="stat">
+<strong id="active">0</strong>
+<small>Активных</small>
+</div>
+</div>
 
-        // Отправляем запрос на бэкэнд для проверки подписки и регистрации
-        fetch(`${BACKEND_URL}/api/join`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                init_data: initData,
-                giveaway_id: giveawayId,
-                user_id: user?.id,
-                username: user?.username || '',
-                first_name: user?.first_name || ''
-            })
+<button class="primary" onclick="openPage('create')">
+＋ СОЗДАТЬ РОЗЫГРЫШ
+</button>
+
+<div class="section-title">Мои розыгрыши</div>
+<div id="my-list">
+<div class="loading">Загрузка...</div>
+</div>
+
+</section>
+
+<!-- CREATE -->
+
+<section id="create" class="page">
+
+<button class="back" onclick="openPage('dashboard')">← Назад</button>
+
+<h1>Создание розыгрыша</h1>
+<p class="subtitle">Заполни информацию о своём розыгрыше.</p>
+
+<div class="form-group">
+<label>Название розыгрыша *</label>
+<input id="title" maxlength="80" placeholder="Например: Новогодний розыгрыш">
+</div>
+
+<div class="form-group">
+<label>Описание</label>
+<textarea id="description" maxlength="1000" placeholder="Расскажи об условиях..."></textarea>
+</div>
+
+<div class="form-group">
+<label>Приз *</label>
+<input id="prize" maxlength="200" placeholder="Например: 1000 рублей">
+</div>
+
+<div class="form-group">
+<label>Количество победителей</label>
+<input id="winner-count" type="number" min="1" max="100" value="1">
+</div>
+
+<div class="form-group">
+<label>Каналы для подписки</label>
+<textarea id="channels" placeholder="@channel1&#10;@channel2"></textarea>
+</div>
+
+<div class="notice">
+⚠️ Бот должен быть администратором каналов, чтобы проверять подписки.
+</div>
+
+<button class="primary" id="create-button" onclick="createGiveaway()">
+СОЗДАТЬ РОЗЫГРЫШ
+</button>
+
+</section>
+
+<!-- PUBLIC GIVEAWAY -->
+
+<section id="public" class="page">
+
+<button class="back" onclick="openPage('dashboard')">← В кабинет</button>
+
+<div class="hero">
+<div class="hero-icon">🎁</div>
+<h2 id="public-title">Розыгрыш</h2>
+<p id="public-description"></p>
+</div>
+
+<div class="stats">
+<div class="stat">
+<strong id="public-prize">—</strong>
+<small>Приз</small>
+</div>
+<div class="stat">
+<strong id="public-count">0</strong>
+<small>Участников</small>
+</div>
+</div>
+
+<div class="notice" id="public-channels">
+Проверь условия участия.
+</div>
+
+<button class="primary" id="join-button" onclick="joinGiveaway()">
+🎯 УЧАСТВОВАТЬ
+</button>
+
+</section>
+
+<!-- MANAGE -->
+
+<section id="manage" class="page">
+
+<button class="back" onclick="openPage('dashboard')">← Назад</button>
+
+<h1 id="manage-title">Управление</h1>
+<p class="subtitle">Управление твоим розыгрышем.</p>
+
+<div class="hero">
+<div class="hero-icon">🏆</div>
+<h2 id="manage-prize">Приз</h2>
+<p id="manage-info"></p>
+</div>
+
+<div class="stats">
+<div class="stat">
+<strong id="manage-count">0</strong>
+<small>Участников</small>
+</div>
+<div class="stat">
+<strong id="manage-winners">0</strong>
+<small>Победителей</small>
+</div>
+</div>
+
+<button class="secondary" onclick="copyGiveawayLink()">
+🔗 СКОПИРОВАТЬ ССЫЛКУ
+</button>
+
+<div class="section-title">Участники</div>
+<div id="participants-list">
+<div class="loading">Загрузка...</div>
+</div>
+
+<div class="section-title">Завершение</div>
+<div class="notice">
+После выбора победителей розыгрыш будет завершён. Повторный выбор будет недоступен.
+</div>
+
+<button class="primary" id="draw-button" onclick="drawWinners()">
+🏆 ВЫБРАТЬ ПОБЕДИТЕЛЕЙ
+</button>
+
+<div id="winners-result"></div>
+
+</section>
+
+<div class="footer">AZARYAN GIVEAWAY · FREE PLATFORM</div>
+
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+const API = "https://rozigrish-1.onrender.com/api";
+const initData = tg.initData;
+
+let currentGiveaway = null;
+let currentPublicId = null;
+let myGiveaways = [];
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[c]);
+}
+
+function showMessage(text){
+    const el = document.getElementById("message");
+    el.textContent = text;
+    el.classList.add("show");
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function api(endpoint,data={}){
+    if(!initData){
+        throw new Error("Открой приложение через Telegram.");
+    }
+
+    const response = await fetch(API + endpoint,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            ...data,
+            init_data:initData
         })
-        .then(res => res.json())
-        .then(data => {
-            diceEl.classList.remove('animate-dice');
+    });
 
-            if (data.status === 'success') {
-                diceEl.innerHTML = "🎯";
-                titleEl.innerHTML = "🟢 Вы уже участвуете в этом розыгрыше!";
-                descEl.innerHTML = "Условия полностью выполнены.";
-                giftBtn.style.display = "block";
-            } else if (data.status === 'already') {
-                diceEl.innerHTML = "🎯";
-                titleEl.innerHTML = "🟢 Вы уже участвуете в этом розыгрыше!";
-                descEl.innerHTML = "Повторная регистрация не требуется.";
-                giftBtn.style.display = "block";
-            } else {
-                diceEl.innerHTML = "❌";
-                titleEl.innerHTML = "Ошибка подписки!";
-                titleEl.style.color = "#d9534f";
-                descEl.innerHTML = data.message || "Подпишитесь на все каналы спонсоров.";
-            }
-        })
-        .catch(err => {
-            diceEl.classList.remove('animate-dice');
-            diceEl.innerHTML = "⚠️";
-            titleEl.innerHTML = "Ошибка сети";
-            descEl.innerHTML = "Не удалось связаться с сервером обработки данных.";
+    const result = await response.json();
+
+    if(!response.ok || result.status === "error"){
+        throw new Error(result.message || "Ошибка сервера");
+    }
+
+    return result;
+}
+
+function openPage(name){
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById(name).classList.add("active");
+    document.getElementById("message").classList.remove("show");
+}
+
+async function loadDashboard(){
+    try{
+        await api("/me");
+
+        const result = await api("/mine");
+        myGiveaways = result.giveaways;
+
+        document.getElementById("total").textContent =
+            myGiveaways.length;
+
+        document.getElementById("active").textContent =
+            myGiveaways.filter(g=>g.status==="active").length;
+
+        const list = document.getElementById("my-list");
+
+        if(!myGiveaways.length){
+            list.innerHTML=`
+            <div class="empty">
+                <div class="empty-icon">🎁</div>
+                У тебя пока нет розыгрышей.<br>
+                Создай свой первый розыгрыш!
+            </div>`;
+            return;
+        }
+
+        list.innerHTML=myGiveaways.map(g=>`
+        <div class="giveaway">
+            <h3>${escapeHTML(g.title)}</h3>
+            <div class="meta">
+                🎁 Приз: ${escapeHTML(g.prize)}<br>
+                👥 Участников: ${g.participants_count}<br>
+                🏆 Победителей: ${g.winner_count}<br>
+                ID: ${escapeHTML(g.id)}
+            </div>
+
+            <div class="tag ${g.status==="finished"?"finished":""}">
+                ${g.status==="active"?"АКТИВЕН":"ЗАВЕРШЁН"}
+            </div>
+
+            <div class="actions">
+                <button class="secondary"
+                    onclick="manageGiveaway('${escapeHTML(g.id)}')">
+                    Управление
+                </button>
+                <button class="secondary"
+                    onclick="shareGiveaway('${escapeHTML(g.id)}')">
+                    Поделиться
+                </button>
+            </div>
+        </div>
+        `).join("");
+
+    }catch(e){
+        showMessage(e.message);
+    }
+}
+
+async function createGiveaway(){
+    const button=document.getElementById("create-button");
+
+    const title=document.getElementById("title").value.trim();
+    const description=document.getElementById("description").value.trim();
+    const prize=document.getElementById("prize").value.trim();
+    const winner_count=Number(
+        document.getElementById("winner-count").value
+    );
+
+    const channels=document.getElementById("channels")
+        .value.split("\n")
+        .map(x=>x.trim())
+        .filter(Boolean);
+
+    if(!title || !prize){
+        showMessage("Заполни название и приз.");
+        return;
+    }
+
+    button.disabled=true;
+    button.textContent="СОЗДАНИЕ...";
+
+    try{
+        const result=await api("/create",{
+            title,description,prize,winner_count,channels
         });
 
-        function claimGift() {
-            tg.showAlert("🎁 Подарок станет доступен сразу после завершения и подведения итогов розыгрыша!");
+        await loadDashboard();
+        openPage("dashboard");
+        showMessage("Розыгрыш успешно создан! ID: "+result.id);
+
+        tg.showAlert("🎉 Розыгрыш создан!");
+
+    }catch(e){
+        showMessage(e.message);
+    }finally{
+        button.disabled=false;
+        button.textContent="СОЗДАТЬ РОЗЫГРЫШ";
+    }
+}
+
+async function openPublic(id){
+    try{
+        currentPublicId=id;
+
+        const result=await api("/public",{id});
+        const g=result.giveaway;
+
+        document.getElementById("public-title").textContent=g.title;
+        document.getElementById("public-description").textContent=
+            g.description || "Участвуй в розыгрыше!";
+
+        document.getElementById("public-prize").textContent=g.prize;
+        document.getElementById("public-count").textContent=
+            g.participants_count;
+
+        document.getElementById("public-channels").textContent=
+            g.channels.length
+            ? "Обязательная подписка: "+g.channels.join(", ")
+            : "Подписка на дополнительные каналы не требуется.";
+
+        const button=document.getElementById("join-button");
+
+        if(g.status==="finished"){
+            button.disabled=true;
+            button.textContent="РОЗЫГРЫШ ЗАВЕРШЁН";
+        }else{
+            button.disabled=false;
+            button.textContent="🎯 УЧАСТВОВАТЬ";
         }
-    </script>
+
+        openPage("public");
+
+    }catch(e){
+        showMessage(e.message);
+    }
+}
+
+async function joinGiveaway(){
+    const button=document.getElementById("join-button");
+
+    button.disabled=true;
+    button.textContent="ПРОВЕРКА...";
+
+    try{
+        const result=await api("/join",{id:currentPublicId});
+
+        if(result.status==="success"){
+            tg.showAlert("🎉 Ты успешно зарегистрирован!");
+        }else if(result.status==="already"){
+            tg.showAlert("Ты уже участвуешь!");
+        }else if(result.status==="not_subscribed"){
+            tg.showAlert(result.message);
+        }
+
+        await openPublic(currentPublicId);
+
+    }catch(e){
+        showMessage(e.message);
+        button.disabled=false;
+        button.textContent="🎯 УЧАСТВОВАТЬ";
+    }
+}
+
+async function manageGiveaway(id){
+    try{
+        const g=myGiveaways.find(x=>x.id===id);
+
+        if(!g) throw new Error("Розыгрыш не найден");
+
+        currentGiveaway=g;
+
+        document.getElementById("manage-title").textContent=g.title;
+        document.getElementById("manage-prize").textContent=g.prize;
+
+        document.getElementById("manage-info").textContent=
+            "Количество победителей: "+g.winner_count;
+
+        document.getElementById("manage-count").textContent=
+            g.participants_count;
+
+        document.getElementById("manage-winners").textContent=
+            g.winner_count;
+
+        const button=document.getElementById("draw-button");
+
+        button.disabled=g.status!=="active";
+        button.textContent=g.status==="active"
+            ?"🏆 ВЫБРАТЬ ПОБЕДИТЕЛЕЙ"
+            :"РОЗЫГРЫШ ЗАВЕРШЁН";
+
+        document.getElementById("winners-result").innerHTML="";
+
+        const result=await api("/participants",{id});
+
+        const list=document.getElementById("participants-list");
+
+        if(!result.participants.length){
+            list.innerHTML='<div class="empty">Пока нет участников.</div>';
+        }else{
+            list.innerHTML=result.participants.map((p,i)=>`
+            <div class="winner">
+                ${i+1}. ${escapeHTML(p.first_name || "Участник")}
+                <br>
+                <span style="color:var(--muted)">
+                ${p.username?"@"+escapeHTML(p.username):"ID: "+p.user_id}
+                </span>
+            </div>
+            `).join("");
+        }
+
+        openPage("manage");
+
+    }catch(e){
+        showMessage(e.message);
+    }
+}
+
+async function drawWinners(){
+    if(!currentGiveaway)return;
+
+    const confirmed=await new Promise(resolve=>{
+        tg.showConfirm(
+            "Выбрать победителей? После этого розыгрыш завершится.",
+            resolve
+        );
+    });
+
+    if(!confirmed)return;
+
+    const button=document.getElementById("draw-button");
+    button.disabled=true;
+    button.textContent="ВЫБОР ПОБЕДИТЕЛЕЙ...";
+
+    try{
+        const result=await api("/draw",{
+            id:currentGiveaway.id
+        });
+
+        const box=document.getElementById("winners-result");
+
+        box.innerHTML='<div class="section-title">🏆 Победители</div>';
+
+        result.winners.forEach((w,i)=>{
+            const div=document.createElement("div");
+            div.className="winner";
+
+            const name=document.createElement("div");
+            name.textContent=(i+1)+". "+(w.first_name || "Участник");
+
+            const id=document.createElement("small");
+            id.textContent="Telegram ID: "+w.user_id;
+
+            div.append(name,id);
+            box.appendChild(div);
+        });
+
+        button.textContent="РОЗЫГРЫШ ЗАВЕРШЁН";
+
+        tg.showAlert("🏆 Победители успешно выбраны!");
+
+        await loadDashboard();
+
+    }catch(e){
+        showMessage(e.message);
+        button.disabled=false;
+        button.textContent="🏆 ВЫБРАТЬ ПОБЕДИТЕЛЕЙ";
+    }
+}
+
+function copyGiveawayLink(){
+    if(!currentGiveaway)return;
+
+    const link=location.origin+
+        location.pathname+"?id="+currentGiveaway.id;
+
+    if(navigator.clipboard){
+        navigator.clipboard.writeText(link)
+            .then(()=>tg.showAlert("Ссылка скопирована!"))
+            .catch(()=>tg.showAlert(link));
+    }else{
+        tg.showAlert(link);
+    }
+}
+
+function shareGiveaway(id){
+    const link=location.origin+
+        location.pathname+"?id="+id;
+
+    if(tg.openTelegramLink){
+        tg.openTelegramLink(
+            "https://t.me/share/url?url="+encodeURIComponent(link)
+        );
+    }else{
+        tg.showAlert(link);
+    }
+}
+
+async function start(){
+    if(!initData){
+        document.querySelector(".container").innerHTML=`
+        <div class="empty">
+            <div class="empty-icon">📱</div>
+            Открой AZARYAN GIVEAWAY через Telegram-бота.
+        </div>`;
+        return;
+    }
+
+    const params=new URLSearchParams(location.search);
+    const id=params.get("id");
+
+    if(id){
+        await openPublic(id);
+    }else{
+        openPage("dashboard");
+        await loadDashboard();
+    }
+}
+
+start();
+</script>
+
 </body>
 </html>
