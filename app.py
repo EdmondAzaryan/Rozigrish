@@ -16,7 +16,7 @@ from flask import Flask, request, jsonify
 
 # =============== SETTINGS ===============
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "8316070421:AAEohM_uWKTdfCFHxexEwMPf403ViGYQp5g")
 APP_URL = "https://edmondazaryan.github.io/Rozigrish/"
 BOT_API = f"https://api.telegram.org/bot{BOT_TOKEN}/"
 
