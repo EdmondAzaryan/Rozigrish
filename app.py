@@ -59,6 +59,10 @@ def send_message(chat_id, text, keyboard=None):
 
 # =============== ПРОВЕРКА ПОДПИСКИ ===============
 def check_subscription(user_id, channels_list):
+    # Если каналов нет, сразу возвращаем True (подписка не требуется)
+    if not channels_list or channels_list == ['']:
+        return True, ""
+        
     for channel in channels_list:
         channel = channel.strip()
         if not channel: continue
@@ -99,10 +103,12 @@ def join():
     if gw[2] == 1 or time.time() > gw[1]:
         return jsonify({"status": "error", "message": "Розыгрыш уже завершен."})
         
-    channels = [c.strip() for c in gw[0].split(",")]
-    subscribed, msg = check_subscription(user_id, channels)
-    
-    if not subscribed: return jsonify({"status": "error", "message": msg})
+    # Если каналы указаны, проверяем подписку
+    if gw[0] and gw[0].strip() != "-":
+        channels = [c.strip() for c in gw[0].split(",")]
+        subscribed, msg = check_subscription(user_id, channels)
+        if not subscribed: 
+            return jsonify({"status": "error", "message": msg})
 
     with sqlite3.connect(DB_NAME) as db:
         cursor = db.execute("""
@@ -142,8 +148,7 @@ def run_bot():
 
                     if data == "create_gw":
                         creator_states[chat_id] = {"step": "channels", "user_id": user_id}
-                        send_message(chat_id, "1️⃣ Напиши каналы для подписки через запятую (например: <code>@channel1, @channel2</code>)")
-                        # Обязательно отвечаем Telegram, что кнопка нажата (убираем часики)
+                        send_message(chat_id, "1️⃣ Напиши каналы для обязательной подписки через запятую (например: <code>@channel1, @channel2</code>).\n\nЕсли подписка НЕ нужна, напиши <b>нет</b> или поставь <b>-</b>")
                         telegram("answerCallbackQuery", {"callback_query_id": cb_id})
                     continue
 
@@ -159,7 +164,12 @@ def run_bot():
                     state = creator_states[chat_id]
                     
                     if state["step"] == "channels":
-                        state["channels"] = text
+                        # Если написали "нет" или "-", то оставляем каналы пустыми
+                        if text.lower() == "нет" or text == "-":
+                            state["channels"] = ""
+                        else:
+                            state["channels"] = text
+                            
                         state["step"] = "winners"
                         send_message(chat_id, "2️⃣ Сколько победителей будет? (Напиши число)")
                     
@@ -186,7 +196,9 @@ def run_bot():
                             del creator_states[chat_id]
                             
                             link = f"{APP_URL}?id={gw_id}"
-                            keyboard = {"inline_keyboard": [[{"text": "🎁 Открыть розыгрыш", "url": link}]]}
+                            
+                            # ⚠️ ВОТ ТУТ ИЗМЕНЕНИЕ: web_app вместо url
+                            keyboard = {"inline_keyboard": [[{"text": "🎁 Открыть розыгрыш", "web_app": {"url": link}}]]}
                             
                             send_message(chat_id, f"✅ Розыгрыш создан! ID: <b>{gw_id}</b>\n\nСсылка для участников:\n{link}\n\nЧтобы узнать победителей, напиши /my_results {gw_id}", keyboard)
                         except:
